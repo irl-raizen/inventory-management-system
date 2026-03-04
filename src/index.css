@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Premium Dark Mode (Not pitch black, deep slate/blue) */
+        --background: 222.2 47.4% 6%;
+        --foreground: 210 40% 98%;
+
+        /* Glassy Cards */
+        --card: 222.2 47.4% 8%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222.2 47.4% 8%;
+        --popover-foreground: 210 40% 98%;
+
+        /* Vibrant Brand Primary against Dark */
+        --primary: 263.4 70% 50.4%;
+        --primary-foreground: 210 40% 98%;
+
+        /* Elegant Accents */
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217.2 32.6% 17.5%;
+        --muted-foreground: 215 20.2% 65.1%;
+        --accent: 217.2 32.6% 17.5%;
+        --accent-foreground: 210 40% 98%;
+
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+
+        /* Translucent Borders */
+        --border: 217.2 32.6% 17.5%;
+        --input: 217.2 32.6% 17.5%;
+        --ring: 263.4 70% 50.4%;
+
+        --radius: 1rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+        /* Smooth, bouncy transitions globally */
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-zinc-900/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+    }
+
+    .glass-card {
+        @apply bg-white/[0.03] hover:bg-white/[0.05] transition-colors border border-white/10 rounded-2xl backdrop-blur-md;
+    }
+
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+    animation-delay: 100ms;
+    opacity: 0;
+}
+
+.delay-200 {
+    animation-delay: 200ms;
+    opacity: 0;
+}
+
+.delay-300 {
+    animation-delay: 300ms;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(99, 102, 241, 0.3);
+        border-color: rgba(99, 102, 241, 0.4);
+    }
+}
+
+.glow-effect {
+    animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
